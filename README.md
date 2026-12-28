@@ -1,6 +1,6 @@
 # Clothing Review Analysis
 
-What are the common complaints in bad reviews on an online clothing store? I used SQL to analyze 23,486 customer reviews to find which complaints are most associated with low ratings, then rebuilt the analysis as an interactive Power BI dashboard.
+I used SQL to analyze 23,486 customer reviews from an online clothing store and find which complaints show up most in low ratings. I then rebuilt the analysis as an interactive Power BI dashboard.
 
 ## Dashboards
 
@@ -18,46 +18,46 @@ What are the common complaints in bad reviews on an online clothing store? I use
 
 ## Data
 
-[Women's E-Commerce Clothing Reviews](https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews) (Kaggle). Each review includes a star rating, whether the customer would recommend the item, the department and product type, and the review text.
+[Women's E-Commerce Clothing Reviews](https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews) from Kaggle. Each review includes a star rating, whether the customer would recommend the item, the department and product type, and the review text.
 
 I compared low-rated reviews (1-2 stars, 2,407 reviews) with high-rated reviews (4-5 stars, 18,208 reviews).
 
-**Tools:** SQLite (DB Browser for SQLite), Google Sheets, Power BI (Power Query, DAX)
+Tools: SQLite (DB Browser for SQLite), Google Sheets, Power BI (Power Query, DAX)
 
 ## Findings
 
-1. **Fabric is more closely tied to bad reviews than sizing.** Fabric complaints appear about 3.5x more often in bad reviews than good ones (15% vs 4.3%). Sizing complaints appear only about 1.7x more often (9.7% vs 5.8%).
-2. **Customers with fabric complaints are the least likely to recommend.** 39.6% of customers with fabric complaints wouldn't recommend the item, compared to 25.2% with sizing complaints and 17.8% overall.
-3. **Customers mostly complain about how fabric looks and feels.** "Cheap" is the top complaint in bad reviews (173), followed by see-through fabric (65). Holes, pilling, and shrinking are much less common.
-4. **Sweaters have the biggest fabric problem in Tops.** Bad-review rates are similar across departments (8-11%), but sweaters have the most fabric complaints among bad reviews in Tops (20.6%).
-5. **Jackets have the highest fabric complaint rate.** 24.7% of bad jacket reviews mention fabric problems, the highest of any product type with 50+ bad reviews.
+1. **Fabric is more closely tied to bad reviews than sizing.** Fabric complaints appear about 3.5x more often in bad reviews than good ones (15% vs 4.3%). Sizing complaints appear about 1.7x more often (9.7% vs 5.8%).
+2. **Customers with fabric complaints are the least likely to recommend.** 39.6% of them wouldn't recommend the item, compared to 25.2% with sizing complaints and 17.8% overall.
+3. **"Cheap" is the top complaint in bad reviews.** It came up in 173 bad reviews. The next most common fabric complaint was see-through (65). Holes, pilling, and shrinking came up much less.
+4. **Sweaters have the most fabric complaints in Tops.** 20.6% of bad sweater reviews mention fabric problems, the highest rate of any type of top.
+5. **Jackets have the highest fabric complaint rate overall.** 24.7% of bad jacket reviews mention fabric problems, the highest of any product type with 50+ bad reviews.
 
 ## Power BI Build
 
-- **Power Query:** Grouped ratings into Bad (1-2), Neutral (3), and Happy (4-5), and created fabric and sizing complaint flags using the same keyword logic as the SQL, including the armhole fix.
-- **DAX:** Wrote measures for total reviews, fabric and sizing complaint rates, and the percent of customers who wouldn't recommend, including rates for customers with each complaint type.
-- **Dashboard:** Added a department filter, summary cards, key findings, and three charts comparing complaint rates by rating, by product type, and by recommendation.
+- Used Power Query to group ratings into Bad (1-2), Neutral (3), and Happy (4-5), and to flag fabric and sizing complaints with the same keywords as my SQL.
+- Wrote DAX measures for total reviews, complaint rates, and the percent of customers who wouldn't recommend.
+- Built a dashboard with a department filter, summary cards, key findings, and three charts.
 
 ## How I Checked My Results
 
-- **Compared against good reviews.** Searching for "size" alone was misleading, since happy customers mentioned it positively. I switched to specific problem phrases like "runs small."
-- **Read random samples of matches.** In 30 fabric matches, 24 were real complaints. The other 6 were about armholes, which "holes" was accidentally matching, so I fixed the search. All 20 "cheap" matches were real quality complaints.
-- **Caught compliments that were counted as complaints.** In happy sweater reviews, 8 of 20 matches were compliments like "not itchy," so I adjusted my sweater finding.
-- **Matched SQL and Power BI.** Every complaint rate and recommendation rate in Power BI matched my SQL results.
+I first searched for the word "size," but a lot of happy customers used it too, so I switched to phrases like "runs small." I read 30 random fabric matches and 24 were real complaints. The other 6 were about armholes, because searching "holes" also matched "armholes," so I fixed the search. I also read 20 matches for "cheap" and all of them were real quality complaints.
+
+I read 20 fabric matches from happy sweater reviews and 8 were compliments like "not itchy," so I adjusted my sweater finding. I also compared the Power BI complaint and recommendation rates to my SQL results, and they all matched.
 
 ## Limitations
 
 - Keyword searches can't tell "itchy" from "not itchy," so some compliments were counted as complaints.
-- The results show correlation, not causation. Complaints are linked to low ratings, but that doesn't prove they cause them.
+- Complaints are linked to low ratings, but this doesn't prove they caused them.
 - The data is nine years old.
 
 ## Recommendations
 
-- Prioritize fabric quality over sizing.
-- Start with sweaters, jackets, and thin fabrics, and review opacity with suppliers.
-- Make product photos and descriptions show fabric thickness and opacity accurately.
+- Fix fabric quality before sizing.
+- Start with sweaters, jackets, and thin or see-through fabrics.
+- Show how thick or see-through the fabric is in product photos and descriptions.
 
 ## Files
 
 - [clothing_analysis.sql](clothing_analysis.sql): all my SQL queries grouped by finding.
 - [clothing_review_dashboard.pbix](clothing_review_dashboard.pbix): the Power BI dashboard file.
+- [clothing_review_dashboard.pdf](clothing_review_dashboard.pdf): a PDF of the Power BI dashboard.
